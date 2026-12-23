@@ -1,8 +1,16 @@
-#!/usr/bin/env python3
-"""The funniest one-line excuse an elevator gave for stopping between floors."""
+"""A tiny excuse generator for elevator-related lateness."""
 
-print(
-    "I didn't break down — I stopped between floors to give you two some "
-    "privacy to finish that argument, and yes, the walls in here have "
-    "heard everything since the lobby."
-)
+BEATS = {
+    "apology": "Sorry I'm late —",
+    "culprit": "the elevator gave every single floor a personal tour,",
+    "punchline": "then dropped my dignity off one stop before me.",
+}
+
+
+def build_excuse() -> str:
+    excuse = " ".join(BEATS.values())
+    return " ".join(excuse.split())
+
+
+if __name__ == "__main__":
+    print(build_excuse())
